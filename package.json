@@ -1,0 +1,27 @@
+{
+  "name": "ecommerce-demo",
+  "version": "1.0.0",
+  "description": "Simple e-commerce demo with OpenTelemetry instrumentation",
+  "main": "server.js",
+  "scripts": {
+    "build": "esbuild src/otel-web.js --bundle --platform=browser --outfile=public/otel-web.js",
+    "start": "npm run build && node --require ./tracing.js server.js",
+    "dev": "npm run build && node --require ./tracing.js server.js"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.55.0",
+    "@opentelemetry/auto-instrumentations-web": "^0.57.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.57.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.57.0",
+    "@opentelemetry/resources": "^1.30.0",
+    "@opentelemetry/sdk-metrics": "^1.30.0",
+    "@opentelemetry/sdk-node": "^0.57.0",
+    "@opentelemetry/sdk-trace-web": "^1.30.1",
+    "dotenv": "^17.3.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.3"
+  }
+}

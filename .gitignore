@@ -1,0 +1,5 @@
+node_modules
+.env
+ecommerce.db
+public/otel-web.js
+.claude
